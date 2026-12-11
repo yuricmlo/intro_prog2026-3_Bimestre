@@ -54,7 +54,7 @@ for rodada in range(9):
 
       if verificar_vitoria(tabuleiro, jogador_atual):
            mostrar_tabuleiro(tabuleiro)
-           print(f"Jogador {jogador_atual} venceu!")
+           print(f"Jogador {jogador_atual} venceu. Parabéns!")
            break
         
 
