@@ -21,7 +21,7 @@ def verificar_vitoria(tab, jogador):
                 return True
         
 
-      if tab[0][0] == jogador and tab[1][1] == jogador and tab[2][2] == jogador_atual:
+      if tab[0][0] == jogador and tab[1][1] == jogador and tab[2][2] == jogador:
      
         return True
 
