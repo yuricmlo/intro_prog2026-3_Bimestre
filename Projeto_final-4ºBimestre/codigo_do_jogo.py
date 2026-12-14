@@ -39,25 +39,37 @@ tabuleiro = [ ["1", "2", "3"],
 
 jogador_atual = "X"
 
-for rodada in range(9):
+for rodada in range(9): # Pega a função de cima para mostrar o tabuleiro
       
+
+# Mostra o tabuleiro e pergunta num input qual posição o jogador quer marcar
+#Transforma o número que ele digitou na contagem da lista (que começa em 0)
+#Econtra no tabuleiro a linha e coluna correspondentes a escolha do jogador
       mostrar_tabuleiro(tabuleiro)
       escolha = input(f"Jogador {jogador_atual}, escolha uma posição (1-9):")
       pos = int(escolha) - 1
       linha, coluna = pos // 3, pos % 3
 
+# Verifica se a posição que o jogador escolheu já está ocupada
       if tabuleiro[linha][coluna] in ["X", "O"]:
             print("Posição já ocupada. Tente outra.")
             continue
-      
+
+# Se não estiver ocupada, marca essa posição com o símbolo.
+# Se estiver ocupada, avisa ao jogador e o continue volta 
+# para o início do for 
       tabuleiro[linha][coluna] = jogador_atual
 
+# Pega a função anterior e se retornar True, parabeniza
+# o jogador e encerra o laço com break 
       if verificar_vitoria(tabuleiro, jogador_atual):
            mostrar_tabuleiro(tabuleiro)
            print(f"Jogador {jogador_atual} venceu. Parabéns!")
            break
         
 
+# Se ninguém venceu ainda e o laço não parou,
+# quem era "O" vira "X" e quem era "X" vira "O"
       if jogador_atual == "O":
             jogador_atual = "X"
 
